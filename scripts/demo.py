@@ -52,6 +52,31 @@ TOUR = [
 ]
 
 
+VERBOSE = False
+
+
+def _print_verbose_trace(trace: list) -> None:
+    """Surface intermediate detail: Agentic retrieval rounds + per-node trace."""
+    # Agentic retrieval rounds (the retrieve→assess→adapt loop)
+    for tr in trace:
+        if tr.get("type") == "agentic_retrieval":
+            print(_c("\n  🔁 Agentic 检索过程:", "y"))
+            for rnd in tr.get("output", {}).get("rounds", []):
+                status = "✓充分" if rnd.get("sufficient") else "继续"
+                reasons = "; ".join(rnd.get("reasons", []))
+                print(_c(f"     轮{rnd['round']} [{rnd['strategy']}] "
+                         f"新增{rnd.get('new',0)} 池{rnd.get('pool',0)} → {status}"
+                         f"  ({reasons})", "dim"))
+    # Per-node trace table (latency / tokens)
+    print(_c("\n  📡 Trace 明细 (node | type | 延迟 | tokens):", "y"))
+    for tr in trace:
+        lat = tr.get("latency_ms", 0)
+        tok = tr.get("tokens")
+        tok_s = f"{tok}tok" if tok else "-"
+        print(_c(f"     {tr.get('node',''):<18} {tr.get('type',''):<18} "
+                 f"{lat:>7.0f}ms  {tok_s}", "dim"))
+
+
 async def run_query(query: str, config: dict, workers: dict) -> None:
     print("\n" + "=" * 70)
     print(_c(f"❓ {query}", "b"))
@@ -89,15 +114,22 @@ async def run_query(query: str, config: dict, workers: dict) -> None:
                     quote = e.get("quote", "")[:60]
                     print(_c(f"      └ [{e.get('review_id','?')[:8]}] \"{quote}\"", "dim"))
             # trace summary
-            n_llm = sum(1 for tr in ev.get("trace", []) if tr["type"] == "llm_call")
-            print(_c(f"\n  (trace: {len(ev.get('trace', []))} 事件, {n_llm} 次LLM调用)", "dim"))
+            trace = ev.get("trace", [])
+            n_llm = sum(1 for tr in trace if tr["type"] == "llm_call")
+            print(_c(f"\n  (trace: {len(trace)} 事件, {n_llm} 次LLM调用)", "dim"))
+            if VERBOSE:
+                _print_verbose_trace(trace)
 
 
 async def main():
+    global VERBOSE
     parser = argparse.ArgumentParser()
     parser.add_argument("query", nargs="?", default=None)
     parser.add_argument("--tour", action="store_true", help="预置示例巡演")
+    parser.add_argument("--verbose", "-v", action="store_true",
+                        help="展示 Agentic 检索轮次 + trace 明细")
     args = parser.parse_args()
+    VERBOSE = args.verbose
 
     config = yaml.safe_load(open("config/default.yaml", encoding="utf-8"))
     workers = build_worker_registry()
