@@ -39,5 +39,7 @@ dist/
 .vscode/
 .idea/
 
-# ── Course-internal (not for public repo) ────────────────
+# ── Course-internal / dev-only (not for public repo) ─────
 课程期末项目指导意见.pdf
+CLAUDE.md
+Plan.md
