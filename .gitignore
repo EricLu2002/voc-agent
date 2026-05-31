@@ -1,0 +1,43 @@
+# ── Secrets (NEVER commit) ───────────────────────────────
+.env
+*.key
+
+# ── Large data / generated artifacts (reproduce via scripts) ─
+data/*.duckdb
+data/*.duckdb.wal
+data/comments.csv
+data/*.jsonl
+data/vector_index/
+data/artifacts/
+data/memory/
+data/absa_checkpoint.json
+# keep eval_results (small, useful for report)
+!data/eval_results/
+
+# ── Models / checkpoints ─────────────────────────────────
+models/
+checkpoints/
+*.safetensors
+*.bin
+*.pt
+
+# ── Training / logging ───────────────────────────────────
+wandb/
+logs/
+
+# ── Python ───────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+build/
+dist/
+
+# ── OS / editor ──────────────────────────────────────────
+.DS_Store
+.vscode/
+.idea/
+
+# ── Course-internal (not for public repo) ────────────────
+课程期末项目指导意见.pdf

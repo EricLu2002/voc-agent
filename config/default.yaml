@@ -1,0 +1,49 @@
+llm:
+  # Primary API backend — DashScope OpenAI-compatible endpoint
+  api_base: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  api_key_env: "DASHSCOPE_API_KEY"
+  enable_thinking: false               # deepseek-v4-flash: thinking adds latency/cost; off for agent calls
+  # Models (all on deepseek-v4-flash; swap router/planner to local 9B vLLM in prod)
+  router_model: "deepseek-v4-flash"
+  planner_model: "deepseek-v4-flash"
+  worker_model: "deepseek-v4-flash"
+  synthesis_model: "deepseek-v4-flash"   # M5实测: 换v4-pro仅+0.33 judge且coverage不变→瓶颈在输入非模型,不值
+  judge_model: "deepseek-v4-flash"
+  # Fallback (OpenAI)
+  fallback_api_base: "https://api.openai.com/v1"
+  fallback_api_key_env: "OPENAI_API_KEY"
+  fallback_model: "gpt-4o-mini"
+
+data:
+  csv_path: "data/comments.csv"
+  db_path: "data/voc.duckdb"
+  vector_index_path: "data/vector_index"
+  embedding_model: "BAAI/bge-small-zh-v1.5"  # local Chinese embedding
+
+orchestrator:
+  max_workers: 4
+  worker_timeout_s: 60
+  max_repair_attempts: 3
+  abstention_threshold: 0.3   # if evidence_count < threshold * expected, abstain
+  max_turn_history: 20
+  compaction_threshold: 10    # summarize turns beyond this count
+
+mcp:
+  server_host: "localhost"
+  server_port: 8001
+  transport: "sse"            # or "stdio"
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  cors_origins: ["*"]
+  stream_chunk_delay: 0.02    # seconds between SSE chunks
+
+mock_backend:
+  host: "0.0.0.0"
+  port: 8002
+
+tracing:
+  enabled: true
+  log_dir: "logs/traces"
+  flush_interval_s: 5

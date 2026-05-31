@@ -1,0 +1,15 @@
+{"query": "广州花园酒店的卫生问题有哪些？", "intent": "simple", "expected_workers": ["retriever", "analyst"]}
+{"query": "上海浦东香格里拉大酒店服务怎么样", "intent": "simple", "expected_workers": ["retriever", "analyst"]}
+{"query": "深圳福田皇岗城际酒店性价比如何", "intent": "simple", "expected_workers": ["retriever", "analyst"]}
+{"query": "美丽豪酒店大唐不夜城店的房间干净吗", "intent": "simple", "expected_workers": ["retriever", "analyst"]}
+{"query": "禧唐酒店大雁塔店停车方不方便", "intent": "simple", "expected_workers": ["retriever", "analyst"]}
+{"query": "对比上海和广州五星酒店在服务方面的负面评价差异", "intent": "complex", "expected_workers": ["retriever", "calculator", "analyst"]}
+{"query": "哪些酒店噪音问题最严重，分析其季节性规律", "intent": "complex", "expected_workers": ["retriever", "calculator", "analyst"]}
+{"query": "找出过去一年卫生评价恶化最快的酒店并分析原因", "intent": "complex", "expected_workers": ["retriever", "calculator", "analyst"]}
+{"query": "西安各酒店的性价比排名以及和服务质量的相关性", "intent": "complex", "expected_workers": ["retriever", "calculator", "analyst"]}
+{"query": "各城市酒店卫生问题的高频抱怨点聚类分析", "intent": "complex", "expected_workers": ["retriever", "calculator", "analyst"]}
+{"query": "商务出差和家庭亲子客户对设施的关注点有什么不同", "intent": "complex", "expected_workers": ["retriever", "absa", "calculator", "analyst"]}
+{"query": "哪个维度的负面评价对总体评分影响最大", "intent": "complex", "expected_workers": ["retriever", "absa", "calculator", "analyst"]}
+{"query": "节假日期间哪些维度的投诉会显著增加", "intent": "complex", "expected_workers": ["retriever", "calculator", "analyst"]}
+{"query": "评分下降的酒店通常先在哪个维度出现预警信号", "intent": "complex", "expected_workers": ["retriever", "absa", "calculator", "analyst"]}
+{"query": "对比香格里拉和花园酒店的综合口碑并给出改进建议", "intent": "complex", "expected_workers": ["retriever", "calculator", "analyst"]}

@@ -1,0 +1,233 @@
+{
+  "layer": "L2_tool_selection",
+  "n": 15,
+  "worker_precision": 0.9333,
+  "worker_recall": 0.9767,
+  "worker_f1": 0.9545,
+  "plan_legal_rate": 1.0,
+  "per_query": [
+    {
+      "query": "广州花园酒店的卫生问题有哪些？",
+      "expected": [
+        "analyst",
+        "retriever"
+      ],
+      "predicted": [
+        "analyst",
+        "retriever"
+      ],
+      "f1": 1.0,
+      "legal": true
+    },
+    {
+      "query": "上海浦东香格里拉大酒店服务怎么样",
+      "expected": [
+        "analyst",
+        "retriever"
+      ],
+      "predicted": [
+        "analyst",
+        "retriever"
+      ],
+      "f1": 1.0,
+      "legal": true
+    },
+    {
+      "query": "深圳福田皇岗城际酒店性价比如何",
+      "expected": [
+        "analyst",
+        "retriever"
+      ],
+      "predicted": [
+        "analyst",
+        "retriever"
+      ],
+      "f1": 1.0,
+      "legal": true
+    },
+    {
+      "query": "美丽豪酒店大唐不夜城店的房间干净吗",
+      "expected": [
+        "analyst",
+        "retriever"
+      ],
+      "predicted": [
+        "analyst",
+        "retriever"
+      ],
+      "f1": 1.0,
+      "legal": true
+    },
+    {
+      "query": "禧唐酒店大雁塔店停车方不方便",
+      "expected": [
+        "analyst",
+        "retriever"
+      ],
+      "predicted": [
+        "analyst",
+        "retriever"
+      ],
+      "f1": 1.0,
+      "legal": true
+    },
+    {
+      "query": "对比上海和广州五星酒店在服务方面的负面评价差异",
+      "expected": [
+        "analyst",
+        "calculator",
+        "retriever"
+      ],
+      "predicted": [
+        "analyst",
+        "calculator",
+        "retriever"
+      ],
+      "f1": 1.0,
+      "legal": true
+    },
+    {
+      "query": "哪些酒店噪音问题最严重，分析其季节性规律",
+      "expected": [
+        "analyst",
+        "calculator",
+        "retriever"
+      ],
+      "predicted": [
+        "analyst",
+        "calculator",
+        "retriever"
+      ],
+      "f1": 1.0,
+      "legal": true
+    },
+    {
+      "query": "找出过去一年卫生评价恶化最快的酒店并分析原因",
+      "expected": [
+        "analyst",
+        "calculator",
+        "retriever"
+      ],
+      "predicted": [
+        "absa",
+        "analyst",
+        "calculator",
+        "retriever"
+      ],
+      "f1": 0.857,
+      "legal": true
+    },
+    {
+      "query": "西安各酒店的性价比排名以及和服务质量的相关性",
+      "expected": [
+        "analyst",
+        "calculator",
+        "retriever"
+      ],
+      "predicted": [
+        "analyst",
+        "calculator",
+        "retriever"
+      ],
+      "f1": 1.0,
+      "legal": true
+    },
+    {
+      "query": "各城市酒店卫生问题的高频抱怨点聚类分析",
+      "expected": [
+        "analyst",
+        "calculator",
+        "retriever"
+      ],
+      "predicted": [
+        "absa",
+        "analyst",
+        "calculator",
+        "retriever"
+      ],
+      "f1": 0.857,
+      "legal": true
+    },
+    {
+      "query": "商务出差和家庭亲子客户对设施的关注点有什么不同",
+      "expected": [
+        "absa",
+        "analyst",
+        "calculator",
+        "retriever"
+      ],
+      "predicted": [
+        "absa",
+        "analyst",
+        "calculator",
+        "retriever"
+      ],
+      "f1": 1.0,
+      "legal": true
+    },
+    {
+      "query": "哪个维度的负面评价对总体评分影响最大",
+      "expected": [
+        "absa",
+        "analyst",
+        "calculator",
+        "retriever"
+      ],
+      "predicted": [
+        "analyst",
+        "calculator",
+        "retriever"
+      ],
+      "f1": 0.857,
+      "legal": true
+    },
+    {
+      "query": "节假日期间哪些维度的投诉会显著增加",
+      "expected": [
+        "analyst",
+        "calculator",
+        "retriever"
+      ],
+      "predicted": [
+        "analyst",
+        "calculator",
+        "retriever"
+      ],
+      "f1": 1.0,
+      "legal": true
+    },
+    {
+      "query": "评分下降的酒店通常先在哪个维度出现预警信号",
+      "expected": [
+        "absa",
+        "analyst",
+        "calculator",
+        "retriever"
+      ],
+      "predicted": [
+        "absa",
+        "analyst",
+        "calculator",
+        "retriever"
+      ],
+      "f1": 1.0,
+      "legal": true
+    },
+    {
+      "query": "对比香格里拉和花园酒店的综合口碑并给出改进建议",
+      "expected": [
+        "analyst",
+        "calculator",
+        "retriever"
+      ],
+      "predicted": [
+        "absa",
+        "analyst",
+        "calculator",
+        "retriever"
+      ],
+      "f1": 0.857,
+      "legal": true
+    }
+  ]
+}

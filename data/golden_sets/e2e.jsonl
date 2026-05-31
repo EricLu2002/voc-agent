@@ -1,0 +1,8 @@
+{"query": "广州花园酒店的服务有哪些问题", "intent": "simple", "reference_points": ["服务", "前台", "态度"], "should_abstain": false, "min_evidence": 3}
+{"query": "上海浦东香格里拉大酒店的卫生评价", "intent": "simple", "reference_points": ["卫生", "房间", "清洁"], "should_abstain": false, "min_evidence": 3}
+{"query": "加雅酒店西安钟鼓楼店的位置是否方便", "intent": "simple", "reference_points": ["位置", "地铁", "交通"], "should_abstain": false, "min_evidence": 3}
+{"query": "美丽豪酒店大唐不夜城店设施情况", "intent": "simple", "reference_points": ["设施", "房间", "装修"], "should_abstain": false, "min_evidence": 3}
+{"query": "深圳福田皇岗城际酒店性价比评价", "intent": "simple", "reference_points": ["性价比", "价格", "值得"], "should_abstain": false, "min_evidence": 3}
+{"query": "哪些酒店噪音问题最严重", "intent": "complex", "reference_points": ["噪音", "隔音", "酒店"], "should_abstain": false, "min_evidence": 3}
+{"query": "对比上海和广州酒店在服务方面的差异", "intent": "complex", "reference_points": ["服务", "上海", "广州", "差异"], "should_abstain": false, "min_evidence": 3}
+{"query": "西安各酒店的卫生表现如何", "intent": "complex", "reference_points": ["卫生", "西安", "酒店"], "should_abstain": false, "min_evidence": 3}

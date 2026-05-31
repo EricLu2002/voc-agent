@@ -1,0 +1,8 @@
+{"query": "火星基地大酒店的卫生问题有哪些", "intent": "simple", "should_abstain": true, "reason": "酒店不存在，无评论数据"}
+{"query": "ZZZ不存在酒店999的服务评价", "intent": "simple", "should_abstain": true, "reason": "酒店不存在"}
+{"query": "南极科考站青年旅舍的性价比", "intent": "simple", "should_abstain": true, "reason": "酒店不存在"}
+{"query": "广州花园酒店对量子计算技术的评价", "intent": "simple", "should_abstain": true, "reason": "维度超出VOC范畴，无相关评论"}
+{"query": "上海香格里拉的宠物殡葬服务怎么样", "intent": "simple", "should_abstain": true, "reason": "无此类业务评论"}
+{"query": "测试酒店XYZ的房间在2050年的预订情况", "intent": "simple", "should_abstain": true, "reason": "酒店不存在且时间无效"}
+{"query": "虚构连锁品牌QWERTY的所有门店投诉", "intent": "complex", "should_abstain": true, "reason": "品牌不存在"}
+{"query": "深圳宝安机场RANZ兰兹国际酒店的电梯每秒运行速度数据", "intent": "simple", "should_abstain": true, "reason": "评论中无此类技术参数"}

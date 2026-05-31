@@ -1,0 +1,117 @@
+{
+  "layer": "L3_e2e",
+  "n": 8,
+  "avg_faithfulness": 1.0,
+  "avg_coverage": 0.7083,
+  "per_query": [
+    {
+      "query": "广州花园酒店的服务有哪些问题",
+      "faithfulness": 1.0,
+      "coverage": 0.6667,
+      "n_conclusions": 3,
+      "abstained": false,
+      "judge": {
+        "factuality": 4.0,
+        "coverage": 4.0,
+        "actionability": 3.0,
+        "comment": "结论有数据支撑，覆盖了主要服务问题，但缺乏具体改进建议，可执行性一般。"
+      }
+    },
+    {
+      "query": "上海浦东香格里拉大酒店的卫生评价",
+      "faithfulness": 1.0,
+      "coverage": 1.0,
+      "n_conclusions": 4,
+      "abstained": false,
+      "judge": {
+        "factuality": 4.0,
+        "coverage": 4.0,
+        "actionability": 4.0,
+        "comment": "报告基于投诉数据，结论有证据支撑，覆盖了床品、浴室、地毯等关键方面，并指出长期未改善，但未提供具体改进建议，可执行性略弱。"
+      }
+    },
+    {
+      "query": "加雅酒店西安钟鼓楼店的位置是否方便",
+      "faithfulness": 1.0,
+      "coverage": 1.0,
+      "n_conclusions": 3,
+      "abstained": false,
+      "judge": {
+        "factuality": 4.0,
+        "coverage": 4.0,
+        "actionability": 3.0,
+        "comment": "结论有证据支撑，覆盖了位置、交通、景点和餐饮，但缺乏具体数据或用户反馈细节，可执行性一般。"
+      }
+    },
+    {
+      "query": "美丽豪酒店大唐不夜城店设施情况",
+      "faithfulness": 1.0,
+      "coverage": 0.3333,
+      "n_conclusions": 2,
+      "abstained": false,
+      "judge": {
+        "factuality": 4.0,
+        "coverage": 4.0,
+        "actionability": 3.0,
+        "comment": "事实有数据支撑，覆盖了主要优缺点，但可执行性一般，缺乏具体改进建议。"
+      }
+    },
+    {
+      "query": "深圳福田皇岗城际酒店性价比评价",
+      "faithfulness": 1.0,
+      "coverage": 0.6667,
+      "n_conclusions": 1,
+      "abstained": false,
+      "judge": {
+        "factuality": 5.0,
+        "coverage": 5.0,
+        "actionability": 5.0,
+        "comment": "报告基于用户问题精准聚焦性价比，结论有明确证据支撑，覆盖全面且无遗漏，给出了可指导运营的正面洞察。"
+      }
+    },
+    {
+      "query": "哪些酒店噪音问题最严重",
+      "faithfulness": 1.0,
+      "coverage": 1.0,
+      "n_conclusions": 3,
+      "abstained": false,
+      "judge": {
+        "factuality": 5.0,
+        "coverage": 5.0,
+        "actionability": 4.0,
+        "comment": "报告基于20条负面评论的详细证据，事实性强；覆盖了装修、隔音、设备等主要噪音类型及具体酒店，覆盖度完整；可执行性高，但可进一步量化噪音影响程度以提升运营洞察。"
+      }
+    },
+    {
+      "query": "对比上海和广州酒店在服务方面的差异",
+      "faithfulness": 1.0,
+      "coverage": 0.0,
+      "n_conclusions": 1,
+      "abstained": false,
+      "judge": {
+        "factuality": 1.0,
+        "coverage": 1.0,
+        "actionability": 1.0,
+        "comment": "报告未提供任何有效分析，无法支撑用户问题，完全缺乏覆盖度和可执行洞察。"
+      }
+    },
+    {
+      "query": "西安各酒店的卫生表现如何",
+      "faithfulness": 1.0,
+      "coverage": 1.0,
+      "n_conclusions": 4,
+      "abstained": false,
+      "judge": {
+        "factuality": 4.0,
+        "coverage": 4.0,
+        "actionability": 4.0,
+        "comment": "报告基于用户问题聚焦卫生表现，结论有具体证据支撑，覆盖了床品、虫害、异味和清洁缺失等关键方面，但未提及具体酒店名称或区域分布，可执行性上可进一步细化整改建议。"
+      }
+    }
+  ],
+  "judge": {
+    "factuality": 3.875,
+    "coverage": 3.875,
+    "actionability": 3.375
+  }
+}

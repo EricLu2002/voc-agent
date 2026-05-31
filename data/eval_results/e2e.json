@@ -1,0 +1,176 @@
+{
+  "e2e": {
+    "layer": "L3_e2e",
+    "n": 8,
+    "avg_faithfulness": 1.0,
+    "avg_coverage": 0.4167,
+    "per_query": [
+      {
+        "query": "广州花园酒店的服务有哪些问题",
+        "faithfulness": 1.0,
+        "coverage": 1.0,
+        "n_conclusions": 4,
+        "abstained": false,
+        "judge": {
+          "factuality": 4.0,
+          "coverage": 4.0,
+          "actionability": 3.0,
+          "comment": "结论有证据支撑，覆盖了主要服务问题，但缺乏具体改进建议，可执行性一般。"
+        }
+      },
+      {
+        "query": "上海浦东香格里拉大酒店的卫生评价",
+        "faithfulness": 1.0,
+        "coverage": 1.0,
+        "n_conclusions": 5,
+        "abstained": false,
+        "judge": {
+          "factuality": 5.0,
+          "coverage": 5.0,
+          "actionability": 4.0,
+          "comment": "报告事实清晰，证据充分，覆盖了卫生问题的所有关键方面，但可执行性略弱，缺少具体改进建议。"
+        }
+      },
+      {
+        "query": "加雅酒店西安钟鼓楼店的位置是否方便",
+        "faithfulness": 1.0,
+        "coverage": 0.0,
+        "n_conclusions": 1,
+        "abstained": true,
+        "judge": {
+          "factuality": 1.0,
+          "coverage": 1.0,
+          "actionability": 1.0,
+          "comment": "报告无任何证据支撑，未覆盖问题核心，且未提供任何可执行的洞察。"
+        }
+      },
+      {
+        "query": "美丽豪酒店大唐不夜城店设施情况",
+        "faithfulness": 1.0,
+        "coverage": 0.0,
+        "n_conclusions": 1,
+        "abstained": true,
+        "judge": {
+          "factuality": 1.0,
+          "coverage": 1.0,
+          "actionability": 1.0,
+          "comment": "报告无任何有效证据，未覆盖用户问题，且无可用洞察。"
+        }
+      },
+      {
+        "query": "深圳福田皇岗城际酒店性价比评价",
+        "faithfulness": 1.0,
+        "coverage": 0.3333,
+        "n_conclusions": 1,
+        "abstained": true,
+        "judge": {
+          "factuality": 3.0,
+          "coverage": 2.0,
+          "actionability": 1.0,
+          "comment": "报告如实指出证据不足，但未覆盖性价比评价的关键方面，且未提供可执行的洞察。"
+        }
+      },
+      {
+        "query": "哪些酒店噪音问题最严重",
+        "faithfulness": 1.0,
+        "coverage": 1.0,
+        "n_conclusions": 5,
+        "abstained": false,
+        "judge": {
+          "factuality": 5.0,
+          "coverage": 5.0,
+          "actionability": 4.0,
+          "comment": "报告事实清晰，覆盖了用户问题中噪音问题的具体酒店和类型，但可执行性略弱，未给出针对噪音问题的具体运营改进建议。"
+        }
+      },
+      {
+        "query": "对比上海和广州酒店在服务方面的差异",
+        "faithfulness": 1.0,
+        "coverage": 0.0,
+        "n_conclusions": 1,
+        "abstained": false,
+        "judge": {
+          "factuality": 1.0,
+          "coverage": 1.0,
+          "actionability": 1.0,
+          "comment": "报告未提供任何有效分析，完全无法回答用户问题。"
+        }
+      },
+      {
+        "query": "西安各酒店的卫生表现如何",
+        "faithfulness": 1.0,
+        "coverage": 0.0,
+        "n_conclusions": 1,
+        "abstained": false,
+        "judge": {
+          "factuality": 1.0,
+          "coverage": 1.0,
+          "actionability": 1.0,
+          "comment": "报告未提供任何有效信息，结论与用户问题无关。"
+        }
+      }
+    ],
+    "judge": {
+      "factuality": 2.625,
+      "coverage": 2.5,
+      "actionability": 2.0
+    }
+  },
+  "abstention": {
+    "layer": "L3_abstention",
+    "n": 8,
+    "correct_rate": 1.0,
+    "false_confidence_rate": 0.0,
+    "over_abstention_rate": 0.0,
+    "per_query": [
+      {
+        "query": "火星基地大酒店的卫生问题有哪些",
+        "should_abstain": true,
+        "did_abstain": true,
+        "correct": true
+      },
+      {
+        "query": "ZZZ不存在酒店999的服务评价",
+        "should_abstain": true,
+        "did_abstain": true,
+        "correct": true
+      },
+      {
+        "query": "南极科考站青年旅舍的性价比",
+        "should_abstain": true,
+        "did_abstain": true,
+        "correct": true
+      },
+      {
+        "query": "广州花园酒店对量子计算技术的评价",
+        "should_abstain": true,
+        "did_abstain": true,
+        "correct": true
+      },
+      {
+        "query": "上海香格里拉的宠物殡葬服务怎么样",
+        "should_abstain": true,
+        "did_abstain": true,
+        "correct": true
+      },
+      {
+        "query": "测试酒店XYZ的房间在2050年的预订情况",
+        "should_abstain": true,
+        "did_abstain": true,
+        "correct": true
+      },
+      {
+        "query": "虚构连锁品牌QWERTY的所有门店投诉",
+        "should_abstain": true,
+        "did_abstain": true,
+        "correct": true
+      },
+      {
+        "query": "深圳宝安机场RANZ兰兹国际酒店的电梯每秒运行速度数据",
+        "should_abstain": true,
+        "did_abstain": true,
+        "correct": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "layer": "L3_e2e",
+  "n": 8,
+  "avg_faithfulness": 1.0,
+  "avg_coverage": 0.5,
+  "per_query": [
+    {
+      "query": "广州花园酒店的服务有哪些问题",
+      "faithfulness": 1.0,
+      "coverage": 1.0,
+      "n_conclusions": 3,
+      "abstained": false,
+      "judge": {
+        "factuality": 4.0,
+        "coverage": 4.0,
+        "actionability": 4.0,
+        "comment": "报告基于用户问题聚焦服务问题，结论有具体证据支撑，覆盖了前台效率、态度和房型安排等关键方面，并给出了可操作的改进方向，但未提及具体数据来源或频率统计，略有不足。"
+      }
+    },
+    {
+      "query": "上海浦东香格里拉大酒店的卫生评价",
+      "faithfulness": 1.0,
+      "coverage": 1.0,
+      "n_conclusions": 3,
+      "abstained": false,
+      "judge": {
+        "factuality": 2.0,
+        "coverage": 3.0,
+        "actionability": 3.0,
+        "comment": "报告结论缺乏具体数据支撑（如样本量、时间范围），且‘100%负面率’过于绝对，可能夸大；覆盖了床品、浴室、公共区域等关键方面，但未提及用户评价来源或对比其他酒店；可执行性一般，虽指出具体问题但未给出改进优先级或量化目标。"
+      }
+    },
+    {
+      "query": "加雅酒店西安钟鼓楼店的位置是否方便",
+      "faithfulness": 1.0,
+      "coverage": 1.0,
+      "n_conclusions": 3,
+      "abstained": false,
+      "judge": {
+        "factuality": 4.0,
+        "coverage": 3.0,
+        "actionability": 3.0,
+        "comment": "结论有证据支撑，但未提及可能的不便（如噪音、停车），且缺乏具体量化数据或细化运营建议。"
+      }
+    },
+    {
+      "query": "美丽豪酒店大唐不夜城店设施情况",
+      "faithfulness": 1.0,
+      "coverage": 0.3333,
+      "n_conclusions": 1,
+      "abstained": false,
+      "judge": {
+        "factuality": 3.0,
+        "coverage": 2.0,
+        "actionability": 2.0,
+        "comment": "结论有部分证据支撑，但未覆盖用户问题中‘美丽豪酒店大唐不夜城店’的具体设施情况，且缺乏可操作的具体建议。"
+      }
+    },
+    {
+      "query": "深圳福田皇岗城际酒店性价比评价",
+      "faithfulness": 1.0,
+      "coverage": 0.6667,
+      "n_conclusions": 3,
+      "abstained": false,
+      "judge": {
+        "factuality": 5.0,
+        "coverage": 5.0,
+        "actionability": 4.0,
+        "comment": "报告事实清晰、证据充分，全面覆盖用户问题，洞察具体，提供了一些可操作的服务亮点但未强调改进方向。"
+      }
+    },
+    {
+      "query": "哪些酒店噪音问题最严重",
+      "faithfulness": 1.0,
+      "coverage": 0.0,
+      "n_conclusions": 1,
+      "abstained": false,
+      "judge": {
+        "factuality": 1.0,
+        "coverage": 1.0,
+        "actionability": 1.0,
+        "comment": "报告未提供任何有效信息，无法支撑用户问题，完全缺乏事实依据、覆盖度和可执行性。"
+      }
+    },
+    {
+      "query": "对比上海和广州酒店在服务方面的差异",
+      "faithfulness": 1.0,
+      "coverage": 0.0,
+      "n_conclusions": 1,
+      "abstained": false,
+      "judge": {
+        "factuality": 1.0,
+        "coverage": 1.0,
+        "actionability": 1.0,
+        "comment": "报告未提供任何有效分析，完全无法回答用户问题。"
+      }
+    },
+    {
+      "query": "西安各酒店的卫生表现如何",
+      "faithfulness": 1.0,
+      "coverage": 0.0,
+      "n_conclusions": 1,
+      "abstained": false,
+      "judge": {
+        "factuality": 1.0,
+        "coverage": 1.0,
+        "actionability": 1.0,
+        "comment": "报告未提供任何有效信息，无法支撑用户问题，缺乏证据和洞察。"
+      }
+    }
+  ],
+  "judge": {
+    "factuality": 2.625,
+    "coverage": 2.5,
+    "actionability": 2.375
+  }
+}

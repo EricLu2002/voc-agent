@@ -1,0 +1,86 @@
+{
+  "total_records": 349622,
+  "splits": {
+    "train": 279700,
+    "val": 34961,
+    "test": 34961
+  },
+  "aspects": [
+    "卫生",
+    "服务",
+    "位置",
+    "设施",
+    "餐饮",
+    "性价比",
+    "噪音",
+    "停车"
+  ],
+  "aspect_stats": {
+    "卫生": {
+      "positive": 179710,
+      "negative": 10500,
+      "total": 190210,
+      "coverage_pct": 54.4,
+      "neg_ratio_pct": 5.5
+    },
+    "服务": {
+      "positive": 277850,
+      "negative": 9291,
+      "total": 287141,
+      "coverage_pct": 82.1,
+      "neg_ratio_pct": 3.2
+    },
+    "位置": {
+      "positive": 189258,
+      "negative": 3083,
+      "total": 192341,
+      "coverage_pct": 55.0,
+      "neg_ratio_pct": 1.6
+    },
+    "设施": {
+      "positive": 182767,
+      "negative": 19970,
+      "total": 202737,
+      "coverage_pct": 58.0,
+      "neg_ratio_pct": 9.9
+    },
+    "餐饮": {
+      "positive": 100013,
+      "negative": 6188,
+      "total": 106201,
+      "coverage_pct": 30.4,
+      "neg_ratio_pct": 5.8
+    },
+    "性价比": {
+      "positive": 47804,
+      "negative": 4595,
+      "total": 52399,
+      "coverage_pct": 15.0,
+      "neg_ratio_pct": 8.8
+    },
+    "噪音": {
+      "positive": 28604,
+      "negative": 9190,
+      "total": 37794,
+      "coverage_pct": 10.8,
+      "neg_ratio_pct": 24.3
+    },
+    "停车": {
+      "positive": 21989,
+      "negative": 1688,
+      "total": 23677,
+      "coverage_pct": 6.8,
+      "neg_ratio_pct": 7.1
+    }
+  },
+  "score_distribution": {
+    "high": 325412,
+    "mid": 17835,
+    "low": 6375
+  },
+  "sentiment_overall": {
+    "positive": 1027995,
+    "negative": 64505
+  },
+  "avg_aspects_per_review": 3.12
+}
