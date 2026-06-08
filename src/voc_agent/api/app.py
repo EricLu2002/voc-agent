@@ -8,6 +8,7 @@ Endpoints:
   GET  /anomalies
   POST /data/upload
   GET  /health
+  GET  /dashboard        看板页面
 """
 
 from __future__ import annotations
@@ -21,6 +22,8 @@ from typing import Any
 import yaml
 from fastapi import FastAPI, HTTPException, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from sse_starlette.sse import EventSourceResponse
 
 from voc_agent.api.schemas import (
@@ -84,6 +87,24 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# ── Static files (dashboard) ──────────────────────────────────────────────────
+_static_dir = Path(__file__).parents[3] / "static"
+if _static_dir.exists():
+    app.mount("/static", StaticFiles(directory=str(_static_dir)), name="static")
+
+
+@app.get("/")
+async def root():
+    """Redirect to the main chat page."""
+    return RedirectResponse(url="/static/index.html")
+
+
+@app.get("/dashboard")
+async def dashboard():
+    """Redirect to the dashboard page."""
+    return RedirectResponse(url="/static/dashboard.html")
+
 
 # In-memory conversation store (replace with Redis / KV in production)
 _conversations: dict[str, list[dict]] = {}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOC 数据看板</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+</head>
+<body>
+
+<header class="header">
+  <h1>VOC 酒店客情看板</h1>
+  <div class="header-right">
+    <input type="text" id="hotelSearch" placeholder="搜索酒店…" />
+    <select id="hotelSelect"><option value="">全部酒店</option></select>
+    <span id="apiStatus" class="api-status">检测中…</span>
+    <a href="index.html">← 返回主界面</a>
+  </div>
+</header>
+
+<div class="main" id="mainLayout">
+  <!-- 左侧：维度选择 -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <h3>服务维度</h3>
+      <div id="aspectList"></div>
+    </div>
+    <div class="sidebar-section">
+      <h3>分析操作</h3>
+      <button class="btn" style="width:100%;" onclick="runCustomAnalysis()">分析当前维度</button>
+    </div>
+  </aside>
+
+  <!-- 中间：图表 + 异常 -->
+  <div class="content">
+    <!-- 统计卡片 -->
+    <div class="stats-row" id="statsRow"></div>
+
+    <!-- 情感趋势图 -->
+    <div class="card">
+      <div class="card-header">
+        <h2 id="chartTitle">情感趋势</h2>
+        <span class="card-subtitle" id="chartSource"></span>
+      </div>
+      <div class="chart-container" id="timeseriesChart"></div>
+    </div>
+
+    <!-- 异常事件表格 -->
+    <div class="card">
+      <div class="card-header">
+        <h2>异常事件</h2>
+        <span class="card-subtitle">点击行触发根因分析</span>
+      </div>
+      <div class="table-wrap">
+        <table class="anomaly-table">
+          <thead>
+            <tr>
+              <th>酒店</th><th>维度</th><th>时间</th><th>情感跌幅</th><th>Z-Score</th><th>评论数</th><th>样例</th>
+            </tr>
+          </thead>
+          <tbody id="anomalyBody">
+            <tr><td colspan="7"><div class="empty-state"><p>加载中…</p></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右侧：根因分析面板（滑入） -->
+  <aside class="analysis-panel" id="analysisPanel">
+    <button class="panel-close" onclick="closePanel()">&times;</button>
+    <h3>根因分析</h3>
+    <div class="panel-query" id="panelQuery"></div>
+    <div id="panelStatus"></div>
+    <div class="panel-conclusions" id="panelConclusions"></div>
+  </aside>
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>

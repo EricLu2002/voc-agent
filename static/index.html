@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOC 智能分析</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="header">
+  <h1>🏨 VOC 智能分析</h1>
+  <a href="dashboard.html">数据看板 →</a>
+</header>
+
+<div class="layout">
+  <!-- 左侧历史 -->
+  <aside class="sidebar">
+    <div class="sidebar-title">对话历史</div>
+    <div class="history-list" id="historyList">
+      <div style="padding:10px 10px;color:var(--muted);font-size:12px;">暂无历史记录</div>
+    </div>
+  </aside>
+
+  <!-- 主区域 -->
+  <div class="main">
+    <div class="output-area" id="outputArea">
+      <div class="hint">
+        <div style="font-size:32px;">💬</div>
+        <p>输入问题开始分析，例如：</p>
+        <p style="margin-top:8px;font-size:12px;line-height:2;">
+          广州花子酒店的服务评价有哪些问题？<br>
+          最近三个月哪些酒店差评明显增加？<br>
+          帮我对比上海几家五星酒店的卫生情况
+        </p>
+      </div>
+    </div>
+
+    <div class="input-bar">
+      <textarea
+        id="queryInput"
+        rows="1"
+        placeholder="输入问题，回车发送（Shift+Enter 换行）…"
+      ></textarea>
+      <button class="btn" id="sendBtn" onclick="sendQuery()">分析</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -19,6 +19,7 @@
 | 三层评估 | ✅ | routing/tool_selection/e2e + 复合分 |
 | FastAPI | ✅ | /analyze SSE + 看板端点 |
 | Mock backend | ✅ | canned 响应（解阻塞组员） |
+| **前端（主界面 + 看板）** | ✅ | `static/` — 纯 HTML/JS，SSE 流式渲染 + 证据溯源 + 根因分析面板 |
 
 **测试**：87 个单元/集成测试全过（`pytest tests/ -v`）。
 
@@ -59,16 +60,27 @@
 
 ## 3. 下游待做
 
-### 前端（消费 /analyze）
-- [ ] 接 SSE 流，逐事件渲染：路由徽章 → 计划步骤 → worker 进度 → 最终报告
-- [ ] **证据高亮**：结论下的 evidence 用 `review_id` + `quote` 渲染可点击引用
-- [ ] trace 观测面板（消费 `final.trace`）
-- [ ] 弃答态提示（`abstained` 结论 / `abstention` 事件）
+### 前端（消费 /analyze）— 已完成
+- [x] 接 SSE 流，逐事件渲染：路由徽章 → 计划步骤 → worker 进度 → 最终报告
+- [x] **证据高亮**：结论下的 evidence 用 `review_id` + `quote` 渲染可点击引用
+- [x] 弃答态提示（`abstained` 结论 / `abstention` 事件）
+- [ ] trace 观测面板（消费 `final.trace`）— 待后续迭代
 
-### 看板（消费 /aspects/timeseries + /anomalies）
-- [ ] 维度情感时序图（8 维度可选）
-- [ ] 异常点列表 + 详情（sample_comments）
-- [ ] **杀手级闭环**：点击异常点 → 模板化复杂 query → 调 `/analyze` 出根因分析
+### 看板（消费 /aspects/timeseries + /anomalies）— 已完成
+- [x] 维度情感时序图（8 维度可选，ECharts 双 Y 轴 + 中性线 + 渐变填充）
+- [x] 异常点列表 + 详情（sample_comments 弹窗）
+- [x] **杀手级闭环**：点击异常点 → 模板化复杂 query → 滑入面板 SSE 流式根因分析
+
+### 前端文件
+```
+static/
+  index.html       # 主界面 — 对话式 VOC 分析
+  app.js           # SSE 流消费 + 报告渲染 + localStorage 历史
+  dashboard.html   # 数据看板 — 趋势图 + 异常表 + 分析面板
+  dashboard.js     # ECharts 图表 + 异常表格 + 面板 SSE 分析
+  style.css        # 共用样式（主界面 + 看板）
+```
+启动后端后访问 `http://localhost:8000`（主界面）和 `http://localhost:8000/dashboard`（看板）。
 
 ### 算法侧可选增强
 - [ ] 扩 L3 golden set（当前 8 条偏小）

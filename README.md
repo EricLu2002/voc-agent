@@ -85,11 +85,35 @@ EMBED_MODEL=models/bge-small-zh-v1.5 python scripts/demo.py "广州花园酒店�
 python scripts/demo.py --tour     # simple/complex/越界/弃答 四种路径巡演
 ```
 
-### 5. 启动服务（给前端/看板组员）
+### 5. 启动服务 & 前端页面
 
 ```bash
-uvicorn voc_agent.api.app:app --reload --port 8000   # 主 API
-python -m mock_backend.main                          # mock backend :8002（canned 响应解阻塞）
+# 启动后端 API
+uvicorn voc_agent.api.app:app --reload --port 8000
+
+# （可选）mock backend，canned 响应解阻塞前端开发
+python -m mock_backend.main                          # :8002
+```
+
+启动后浏览器访问：
+
+| 地址 | 页面 | 说明 |
+|------|------|------|
+| `http://localhost:8000` | **主界面** | 对话式 VOC 分析，输入问题 → SSE 流式渲染报告 |
+| `http://localhost:8000/dashboard` | **数据看板** | 情感趋势图 + 异常事件表 + 点击触发根因分析 |
+
+**主界面功能**：左侧对话历史（localStorage 持久化）、中间 SSE 进度（意图识别 → 任务规划 → Worker 执行 → 报告渲染）、结论置信度进度条 + 可展开证据列表（quote + 酒店 + 日期 + review_id）。
+
+**数据看板功能**：8 维度侧边栏切换、酒店搜索/筛选、统计卡片（评论数/情感均值/环比变化/异常数）、ECharts 情感趋势图（双 Y 轴 + 中性线 + 渐变填充）、异常事件表格（z-score 跌幅 + 样例弹窗）、**杀手级闭环**：点击异常行 → 右侧滑入面板 → 模板化 query → SSE 流式根因分析（置信度 + 证据溯源 + 弃答提示）。
+
+前端文件位于 `static/` 目录（纯 HTML + Vanilla JS，零构建依赖）：
+```
+static/
+  index.html       # 主界面
+  app.js           # 主界面逻辑（SSE 消费、报告渲染、历史管理）
+  dashboard.html   # 数据看板
+  dashboard.js     # 看板逻辑（ECharts、异常表格、分析面板）
+  style.css        # 共用样式
 ```
 
 ### 6. 测试 & 评估
@@ -126,7 +150,5 @@ docs/             technical_report.md, HANDOFF.md
 ## 分工
 
 - **算法后端（已完成，本仓库）**：orchestrator + workers + harness + MCP + eval + 蒸馏 + Agentic RAG
-- **前端（待接入）**：消费 `/analyze` SSE 流，渲染报告 + 高亮证据 + trace 面板
-- **看板（待接入）**：消费 `/aspects/timeseries` + `/anomalies`；异常点→模板化复杂 query→`/analyze`
-
-详细接口契约与交接清单见 [docs/HANDOFF.md](docs/HANDOFF.md)。
+- **前端（已完成）**：`static/` 目录 — 对话主界面 + 数据看板，消费 `/analyze` SSE 流 + `/aspects/timeseries` + `/anomalies`
+- **看板（已完成）**：情感趋势图 + 异常事件表 + 滑入根因分析面板，异常点 → 模板化 query → `/analyze` 闭环
